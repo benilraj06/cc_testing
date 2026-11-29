@@ -945,3 +945,27 @@ html.fl-active, html.fl-active body { overflow: hidden; }
 .nfc-read-head { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: 0.9rem; }
 .nfc-read .out-row { border-color: var(--border); }
 .nfc-val { white-space: pre-wrap; }
+/* Percentage Calculator */
+.pc-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 1rem; }
+.pc-line .pc-in { width: 5.5em; flex: 0 1 5.5em; min-width: 4em; padding-left: 10px; padding-right: 10px; font-family: var(--mono); }
+.pc-line .pc-sel { width: auto; flex: 0 0 auto; }
+.pc-result { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); }
+.pc-out { min-width: 0; font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.pc-out.up { color: var(--success); }
+.pc-out.down { color: var(--danger); }
+.pc-note { margin-bottom: 0; }
+/* Unit Converter */
+.un-pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: center; margin-top: 14px; }
+.un-pair .field + .field { margin-top: 0; }
+.un-pair .field .input + .input { margin-top: 2px; }
+.un-pair .mono-in { font-size: 1.15rem; }
+.un-swap { font-size: 1.2rem; padding: 6px 12px; margin-top: 22px; }
+.un-sum { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); }
+.un-sum output { min-width: 0; font-size: 1.05rem; font-weight: 600; overflow-wrap: anywhere; }
+.un-sum output:empty::before { content: "—"; color: var(--muted); }
+.out-row.un-current .out-name { color: var(--accent-text); }
+@media (max-width: 560px) {
+  .un-pair { grid-template-columns: minmax(0, 1fr); }
+  .un-swap { justify-self: center; margin-top: 0; transform: rotate(90deg); }
+}
+.pc-grp { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }

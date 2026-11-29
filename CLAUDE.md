@@ -1,6 +1,6 @@
 # CLAUDE.md: notes for working on Pocketknife
 
-Pocketknife is an installable, offline-first PWA: 25 small browser tools (hashing, encoding, generators, converters, text utilities, device sensors). Plain HTML/CSS/JS with **no build step, no framework and no npm dependencies at runtime**. It's hosted on GitHub Pages from `main`: https://benilraj06.github.io/cc_testing/
+Pocketknife is an installable, offline-first PWA: 27 small browser tools (hashing, encoding, generators, converters, text utilities, device sensors). Plain HTML/CSS/JS with **no build step, no framework and no npm dependencies at runtime**. It's hosted on GitHub Pages from `main`: https://benilraj06.github.io/cc_testing/
 
 Read this before changing anything. The "Lessons learned" section records real bugs from this project's history.
 
@@ -134,7 +134,7 @@ Routing is hash-based: `#home`, `#md5`, `#qr`… Each tool is a `<section class=
 - **Button resets clobber styles:** `.group-toggle` resets `font`, `color` and `text-transform`, which wiped the sidebar heading style until it was restored explicitly. When one element gets two classes, check the result in a screenshot.
 - **Inherited colour:** the regex pattern input inherited the muted colour of its `/ … /` wrapper. Inputs inside styled wrappers may need `color: var(--text)`.
 - **Browser error messages differ:** Chrome's newer `JSON.parse` errors don't include a position, so `json.js` has its own small scanner to report line and column. Don't parse browser error strings.
-- **Phone layouts:** result headers with a label plus buttons need `flex-wrap`. Starred and recent tiles use a compact two-column layout under 800px.
+- **Phone layouts:** result headers with a label plus buttons need `flex-wrap`. Sentences with inline inputs (`percent.js`) wrap each input with the words after it in a `nowrap` group (`.pc-grp`), or a lone "?" or "%" ends up on its own line. Starred and recent tiles use a compact two-column layout under 800px.
 - **Test pitfalls:**
   - Playwright's `fill()` on `datetime-local` wants `YYYY-MM-DDTHH:mm`, without seconds.
   - Compass tests: dispatch fake sensor events (`new DeviceOrientationEvent('deviceorientationabsolute', { alpha, absolute: true })` for Android; a plain `Event('deviceorientation')` with `webkitCompassHeading` defined for iOS). Headless Chromium has `DeviceOrientationEvent.requestPermission` and answers "denied" unless the context grants `['accelerometer', 'gyroscope', 'magnetometer']`. To simulate iOS (no absolute event), `delete window.ondeviceorientationabsolute`: it's an own property of `window`, not of `Window.prototype`.
@@ -168,5 +168,6 @@ Routing is hash-based: `#home`, `#md5`, `#qr`… Each tool is a `<section class=
 14. Share button beside Star on every tool page (Web Share API, falling back to copying the link).
 15. Screen Flashlight tool (Device): full-screen light with steady, SOS (Morse timing) and strobe modes, colours, brightness, fullscreen and screen wake lock.
 16. Bubble Level, Sound Meter, QR Scanner (BarcodeDetector, falling back to vendored jsQR, Apache-2.0) and NFC Reader (Web NFC, Chrome on Android) tools (Device).
+17. Percentage Calculator (five live calculators) and Unit Converter (12 measures, two-way, every-unit list) in Convert & Format.
 
-Current version: **18** (see `sw.js`).
+Current version: **19** (see `sw.js`).

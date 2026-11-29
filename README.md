@@ -1,6 +1,6 @@
 # Pocketknife
 
-**Small tools. Sharp results.** Pocketknife is a set of 25 handy developer, text and device tools that run entirely in your browser. Nothing you type or upload ever leaves your device, and once installed it works offline.
+**Small tools. Sharp results.** Pocketknife is a set of 27 handy developer, text and device tools that run entirely in your browser. Nothing you type or upload ever leaves your device, and once installed it works offline.
 
 **Live:** https://benilraj06.github.io/cc_testing/
 
@@ -10,7 +10,7 @@
 |---|---|
 | **Hash & Encode** | MD5 Hasher · SHA Hasher (SHA-1/256/384/512) · Base64 Encoder · URL Encoder · JWT Decoder · Hex Viewer |
 | **Generate** | Password Generator · UUID Generator (v4 / v7) · QR Code Maker · Lorem Ipsum |
-| **Convert & Format** | JSON Formatter · Timestamp Converter · Number Base Converter · Color Converter · Case Converter |
+| **Convert & Format** | JSON Formatter · Timestamp Converter · Number Base Converter · Color Converter · Case Converter · Percentage Calculator · Unit Converter (12 measures) |
 | **Text** | Text Diff · Word Counter · Regex Tester |
 | **Device** | GPS Location (live coordinates, accuracy, altitude, speed, heading) · Compass · Screen Flashlight (steady, SOS, strobe) · Bubble Level · Sound Meter · QR Scanner (camera or image) · NFC Reader (Chrome on Android) |
 
