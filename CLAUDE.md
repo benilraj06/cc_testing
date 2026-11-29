@@ -1,6 +1,6 @@
 # CLAUDE.md: notes for working on Pocketknife
 
-Pocketknife is an installable, offline-first PWA: 27 small browser tools (hashing, encoding, generators, converters, text utilities, device sensors). Plain HTML/CSS/JS with **no build step, no framework and no npm dependencies at runtime**. It's hosted on GitHub Pages from `main`: https://benilraj06.github.io/cc_testing/
+Pocketknife is an installable, offline-first PWA: 28 small browser tools (hashing, encoding, generators, converters, text utilities, device sensors). Plain HTML/CSS/JS with **no build step, no framework and no npm dependencies at runtime**. It's hosted on GitHub Pages from `main`: https://benilraj06.github.io/cc_testing/
 
 Read this before changing anything. The "Lessons learned" section records real bugs from this project's history.
 
@@ -169,5 +169,6 @@ Routing is hash-based: `#home`, `#md5`, `#qr`… Each tool is a `<section class=
 15. Screen Flashlight tool (Device): full-screen light with steady, SOS (Morse timing) and strobe modes, colours, brightness, fullscreen and screen wake lock.
 16. Bubble Level, Sound Meter, QR Scanner (BarcodeDetector, falling back to vendored jsQR, Apache-2.0) and NFC Reader (Web NFC, Chrome on Android) tools (Device).
 17. Percentage Calculator (five live calculators) and Unit Converter (12 measures, two-way, every-unit list) in Convert & Format.
+18. Encrypt / Decrypt tool (Hash & Encode): Web Crypto AES-GCM/CBC/CTR (128/256) with a password (PBKDF2-SHA256, 600,000 rounds, random salt) or a raw hex key, plus Caesar, Vigenère and XOR. Bundled output format: `[version 1][alg 1=GCM 2=CBC 3=CTR][key bytes][kdf 0/1]` + (if kdf) `[rounds u32 BE][salt 16]` + `[IV][ciphertext]`; for GCM the header is the additional authenticated data. Never change this layout without bumping its version byte and keeping old versions decryptable. A "Separate IV" mode works with other tools (OpenSSL-style key + IV). Tests decrypt its output with Node `crypto` and vice versa.
 
-Current version: **19** (see `sw.js`).
+Current version: **20** (see `sw.js`).

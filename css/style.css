@@ -969,3 +969,22 @@ html.fl-active, html.fl-active body { overflow: hidden; }
   .un-swap { justify-self: center; margin-top: 0; transform: rotate(90deg); }
 }
 .pc-grp { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+/* Encrypt / Decrypt */
+section[data-app="encrypt"] > .segmented { margin-bottom: 16px; }
+.enc-keytype { align-self: flex-start; }
+section[data-app="encrypt"] .row > .field { flex: 1 1 240px; }
+section[data-app="encrypt"] .field > .segmented { margin-bottom: 0; align-self: flex-start; }
+section[data-app="encrypt"] .segmented span { white-space: nowrap; }
+#encFormatNote { margin: 6px 0 0; }
+#encAlgNote { margin: 10px 0 14px; }
+.status.enc-warn { color: var(--warn-text); }
+.enc-adv { margin-top: 16px; border-top: 1px solid var(--border); padding-top: 12px; }
+.enc-adv summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--muted); width: max-content; }
+.enc-adv summary:hover { color: var(--text); }
+.enc-adv[open] summary { margin-bottom: 12px; }
+.enc-adv .field + .field, .enc-adv .row + .field, .enc-adv #encRawParams + .field { margin-top: 14px; }
+.enc-adv #encRawParams { margin-top: 14px; }
+.enc-out { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 64px; max-height: 360px; overflow-y: auto; }
+.enc-out:empty::before { content: "—"; color: var(--muted); }
+#encGo { display: inline-flex; align-items: center; gap: 8px; }
+#encGo .ico { width: 18px; height: 18px; }

@@ -12,7 +12,7 @@
     // Apply a saved theme before first paint (no flash). No saved choice = follow the system.
     try { var t = localStorage.getItem('pk.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
-  <link rel="stylesheet" href="css/style.css?v=19">
+  <link rel="stylesheet" href="css/style.css?v=20">
 </head>
 <body>
   <!-- Reusable line icons -->
@@ -62,6 +62,7 @@
     <symbol id="i-nfc" viewBox="0 0 24 24"><path d="M6 9.5a3.5 3.5 0 0 1 0 5M9.5 7a7 7 0 0 1 0 10M13 4.5a10.5 10.5 0 0 1 0 15M16.5 2a14 14 0 0 1 0 20"/></symbol>
     <symbol id="i-percent" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></symbol>
     <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 15.5 15.5 3 21 8.5 8.5 21Z"/><path d="m7 11.5 2 2M10 8.5l1.5 1.5M13 5.5l2 2M8.5 14.5 10 16M11.5 11.5 13 13"/></symbol>
+    <symbol id="i-encrypt" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.5"/><path d="M12 16.5V18"/></symbol>
     <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></symbol>
     <symbol id="i-regex" viewBox="0 0 24 24"><path d="M17 3v10M12.7 5.5l8.6 5M21.3 5.5l-8.6 5"/><rect x="3" y="15" width="6" height="6" rx="1"/></symbol>
   </svg>
@@ -148,42 +149,43 @@
     Scripts. On each release bump every ?v= here and VERSION in sw.js.
     To add an app: create js/apps/<name>.js, add it below and to APP_FILES in sw.js.
   -->
-  <script src="js/md5.js?v=19"></script>
-  <script src="js/vendor/qrcode.js?v=19"></script>
-  <script src="js/core.js?v=19"></script>
+  <script src="js/md5.js?v=20"></script>
+  <script src="js/vendor/qrcode.js?v=20"></script>
+  <script src="js/core.js?v=20"></script>
   <!-- Hash & Encode -->
-  <script src="js/apps/md5.js?v=19"></script>
-  <script src="js/apps/sha.js?v=19"></script>
-  <script src="js/apps/base64.js?v=19"></script>
-  <script src="js/apps/url.js?v=19"></script>
-  <script src="js/apps/jwt.js?v=19"></script>
-  <script src="js/apps/hex.js?v=19"></script>
+  <script src="js/apps/md5.js?v=20"></script>
+  <script src="js/apps/sha.js?v=20"></script>
+  <script src="js/apps/base64.js?v=20"></script>
+  <script src="js/apps/url.js?v=20"></script>
+  <script src="js/apps/jwt.js?v=20"></script>
+  <script src="js/apps/hex.js?v=20"></script>
+  <script src="js/apps/encrypt.js?v=20"></script>
   <!-- Generate -->
-  <script src="js/apps/password.js?v=19"></script>
-  <script src="js/apps/uuid.js?v=19"></script>
-  <script src="js/apps/qr.js?v=19"></script>
-  <script src="js/apps/lorem.js?v=19"></script>
+  <script src="js/apps/password.js?v=20"></script>
+  <script src="js/apps/uuid.js?v=20"></script>
+  <script src="js/apps/qr.js?v=20"></script>
+  <script src="js/apps/lorem.js?v=20"></script>
   <!-- Convert & Format -->
-  <script src="js/apps/json.js?v=19"></script>
-  <script src="js/apps/timestamp.js?v=19"></script>
-  <script src="js/apps/numbase.js?v=19"></script>
-  <script src="js/apps/color.js?v=19"></script>
-  <script src="js/apps/case.js?v=19"></script>
-  <script src="js/apps/percent.js?v=19"></script>
-  <script src="js/apps/units.js?v=19"></script>
+  <script src="js/apps/json.js?v=20"></script>
+  <script src="js/apps/timestamp.js?v=20"></script>
+  <script src="js/apps/numbase.js?v=20"></script>
+  <script src="js/apps/color.js?v=20"></script>
+  <script src="js/apps/case.js?v=20"></script>
+  <script src="js/apps/percent.js?v=20"></script>
+  <script src="js/apps/units.js?v=20"></script>
   <!-- Text -->
-  <script src="js/apps/diff.js?v=19"></script>
-  <script src="js/apps/wordcount.js?v=19"></script>
-  <script src="js/apps/regex.js?v=19"></script>
+  <script src="js/apps/diff.js?v=20"></script>
+  <script src="js/apps/wordcount.js?v=20"></script>
+  <script src="js/apps/regex.js?v=20"></script>
   <!-- Device -->
-  <script src="js/apps/gps.js?v=19"></script>
-  <script src="js/apps/compass.js?v=19"></script>
-  <script src="js/apps/flashlight.js?v=19"></script>
-  <script src="js/apps/level.js?v=19"></script>
-  <script src="js/apps/sound.js?v=19"></script>
-  <script src="js/apps/qrscan.js?v=19"></script>
-  <script src="js/apps/nfc.js?v=19"></script>
+  <script src="js/apps/gps.js?v=20"></script>
+  <script src="js/apps/compass.js?v=20"></script>
+  <script src="js/apps/flashlight.js?v=20"></script>
+  <script src="js/apps/level.js?v=20"></script>
+  <script src="js/apps/sound.js?v=20"></script>
+  <script src="js/apps/qrscan.js?v=20"></script>
+  <script src="js/apps/nfc.js?v=20"></script>
   <!-- Must be last: builds navigation from the registered apps -->
-  <script src="js/main.js?v=19"></script>
+  <script src="js/main.js?v=20"></script>
 </body>
 </html>

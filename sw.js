@@ -3,10 +3,10 @@
 // fall back to the saved copy when offline.
 // On each release, bump VERSION here and the matching ?v= in index.html, so
 // browsers never pair a new page with old cached CSS or JS.
-const VERSION = 19;
+const VERSION = 20;
 const CACHE = 'pocketknife-v' + VERSION;
 const APP_FILES = [
-  'md5', 'sha', 'base64', 'url', 'jwt', 'hex',
+  'md5', 'sha', 'base64', 'url', 'jwt', 'hex', 'encrypt',
   'password', 'uuid', 'qr', 'lorem',
   'json', 'timestamp', 'numbase', 'color', 'case', 'percent', 'units',
   'diff', 'wordcount', 'regex',
